@@ -11,6 +11,8 @@ public interface IEmployeeRepository
         int? departmentId,
         int? positionId,
         string? search,
+        string? fullname,
+        bool? isActive,
         int page,
         int pageSize
     );

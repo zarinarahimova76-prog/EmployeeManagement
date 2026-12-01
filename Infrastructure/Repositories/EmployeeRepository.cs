@@ -20,6 +20,8 @@ public class EmployeeRepository : IEmployeeRepository
         int? departmentId,
         int? positionId,
         string? search,
+        string? fullname,
+        bool? isActive,
         int page,
         int pageSize
     )
@@ -47,6 +49,20 @@ public class EmployeeRepository : IEmployeeRepository
                 EF.Functions.ILike(e.LastName, searchTerm) ||
                 EF.Functions.ILike(e.Email, searchTerm)
             );
+        }
+
+        if (!string.IsNullOrWhiteSpace(fullname))
+        {
+            string fullNameTerm = $"%{fullname.Trim()}%";
+            query = query.Where(e => EF.Functions.ILike(
+                e.FirstName + " " + e.LastName,
+                fullNameTerm
+            ));
+        }
+
+        if (isActive.HasValue)
+        {
+            query = query.Where(e => e.IsActive == isActive.Value);
         }
 
         int totalCount = await query.CountAsync();

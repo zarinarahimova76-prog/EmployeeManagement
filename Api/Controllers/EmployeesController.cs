@@ -28,6 +28,8 @@ public class EmployeesController : ControllerBase
         int? departmentId,
         int? positionId,
         string? search,
+        string? fullname,
+        bool? isActive,
         int page = 1,
         int pageSize = 20
     )
@@ -46,6 +48,8 @@ public class EmployeesController : ControllerBase
             departmentId,
             positionId,
             search,
+            fullname,
+            isActive,
             page,
             pageSize
         );

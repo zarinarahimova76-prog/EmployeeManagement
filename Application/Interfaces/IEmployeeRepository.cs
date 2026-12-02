@@ -2,6 +2,7 @@
 using Application.DTOs.Employees;
 using Application.DTOs.LeaveRequests;
 using Application.Responses;
+using Domain.Entities;
 
 namespace Application.Interfaces;
 
@@ -23,4 +24,7 @@ public interface IEmployeeRepository
     Task<bool> TerminateAsync(int id);
     Task<List<LeaveRequestResponseDto>> GetLeaveRequestsAsync(int employeeId);
     Task<bool> EmailExistsAsync(string email);
+    Task<bool> AuthenticationEmailExistsAsync(string email);
+    Task<Employee?> GetByEmailForAuthenticationAsync(string email);
+    Task<int> CreateForAuthenticationAsync(Employee employee);
 }

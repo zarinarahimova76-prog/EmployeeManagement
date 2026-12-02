@@ -75,6 +75,10 @@ public class AppDbContext : DbContext
                 .IsRequired()
                 .HasMaxLength(150);
 
+            entity.Property(e => e.PasswordHash)
+                .IsRequired()
+                .HasMaxLength(500);
+
             entity.Property(e => e.Phone)
                 .HasMaxLength(20);
 

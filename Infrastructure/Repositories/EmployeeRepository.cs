@@ -127,6 +127,26 @@ public class EmployeeRepository : IEmployeeRepository
             .AnyAsync(e => e.Email == email);
     }
 
+    public async Task<bool> AuthenticationEmailExistsAsync(string email)
+    {
+        return await _context.Employees
+            .AnyAsync(e => e.Email.ToLower() == email.ToLower());
+    }
+
+    public async Task<Domain.Entities.Employee?> GetByEmailForAuthenticationAsync(string email)
+    {
+        return await _context.Employees
+            .AsNoTracking()
+            .FirstOrDefaultAsync(e => e.Email.ToLower() == email.ToLower());
+    }
+
+    public async Task<int> CreateForAuthenticationAsync(Domain.Entities.Employee employee)
+    {
+        await _context.Employees.AddAsync(employee);
+        await _context.SaveChangesAsync();
+        return employee.Id;
+    }
+
     public async Task<int> CreateAsync(EmployeeCreateDto dto)
     {
         var employee = new Domain.Entities.Employee
